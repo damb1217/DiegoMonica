@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lista Mercado Diego y Monica</title>
+    <style>
+        :root {
+            /* Paleta Friends aplicada al estilo moderno */
+            --primary: #6b5b95;    /* Morado Monica */
+            --secondary: #2ecc71;  /* Verde punto logo */
+            --accent-yellow: #f9d423; /* Amarillo marco */
+            --accent-red: #ff4e50;    /* Rojo punto logo */
+            --accent-blue: #00b4ff;   /* Azul punto logo */
+            --bg: #f0f2f5;
+            --text: #2c3e50;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background: var(--bg); 
+            padding: 10px; 
+            color: var(--text); 
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        body.con-footer {
+            margin-bottom: 100px;
+        }
+
+        /* Título con los puntos de colores del estilo anterior */
+        h1 { 
+            text-align: center; 
+            font-weight: 800; 
+            color: var(--text); 
+            margin: 20px 0; 
+            font-size: 1.6rem; 
+            letter-spacing: -0.5px;
+        }
+        
+        h1 span.dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin: 0 2px;
+            vertical-align: middle;
+        }
+
+        .container { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .add-item-box {
+            background: #fff;
+            padding: 12px;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-top: 4px solid var(--accent-yellow);
+        }
+        
+        .add-item-row { display: flex; gap: 5px; }
+        .add-input { flex: 2; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px; }
+        .add-select { flex: 1.2; padding: 10px; border-radius: 8px; border: 1px solid #ddd; background: white; font-size: 0.9rem; }
+        .btn-add { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+        .categoria { 
+            background: var(--white); 
+            border-radius: var(--radius); 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+        }
+
+        h2 { margin: 0 0 12px 0; font-size: 0.9rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+
+        ul { list-style: none; padding: 0; margin: 0; }
+
+        li { 
+            padding: 10px 0; 
+            border-bottom: 1px solid #f1f1f1; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px;
+        }
+
+        input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary); flex-shrink: 0; }
+        .item-nombre { flex-grow: 1; font-weight: 500; font-size: 0.95rem; }
+        
+        input[type="number"] { border: 1px solid #dfe6e9; border-radius: 6px; padding: 8px 4px; outline: none; font-size: 16px; }
+        
+        .cant { width: 45px; text-align: center; }
+        .precio { width: 80px; text-align: right; color: var(--secondary); font-weight: bold; }
+
+        .btn-principal {
+            display: block; width: 100%; padding: 16px; background: var(--secondary);
+            color: white; border: none; border-radius: 12px; font-weight: bold;
+            font-size: 1rem; cursor: pointer; margin-top: 10px; margin-bottom: 20px;
+        }
+
+        .hidden { display: none !important; }
+
+        .footer-total {
+            position: fixed; 
+            bottom: 10px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            width: 95%; 
+            max-width: 500px;
+            background: var(--primary); 
+            color: white;
+            padding: 12px 15px; 
+            border-radius: 15px;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3); 
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .total-monto { font-size: 1.2rem; font-weight: bold; color: var(--accent-yellow); }
+        .btn-whatsapp { background: var(--secondary); color: white; border: none; padding: 10px 15px; border-radius: 10px; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <h1>
+        🛒 D<span class="dot" style="background:var(--accent-red)"></span>I<span class="dot" style="background:var(--accent-blue)"></span>E<span class="dot" style="background:var(--accent-yellow)"></span>G<span class="dot" style="background:var(--accent-red)"></span>O 
+        y 
+        M<span class="dot" style="background:var(--accent-blue)"></span>O<span class="dot" style="background:var(--accent-yellow)"></span>N<span class="dot" style="background:var(--accent-red)"></span>I<span class="dot" style="background:var(--accent-blue)"></span>C<span class="dot" style="background:var(--accent-yellow)"></span>A
+    </h1>
+
+    <div class="container" id="vista-seleccion">
+        <div class="add-item-box">
+            <div style="font-weight: bold; font-size: 0.85rem; margin-bottom: 2px; color: var(--primary)">➕ AGREGAR ARTÍCULO</div>
+            <div class="add-item-row">
+                <input type="text" id="nuevo-nombre" class="add-input" placeholder="Ej: Café Central Perk">
+                <select id="nueva-cat" class="add-select"></select>
+            </div>
+            <button class="btn-add" onclick="agregarArticuloManual()">Añadir a la lista</button>
+        </div>
+
+        <div id="contenedor-categorias"></div>
+        <button class="btn-principal" onclick="generarListaFinal()">Generar Lista de Precios ✨</button>
+    </div>
+
+    <div class="container hidden" id="vista-final">
+        <button onclick="regresar()" style="background: none; border: none; color: var(--primary); cursor: pointer; margin-bottom: 15px; font-weight: bold; padding: 5px 0;">← Volver a selección</button>
+        <div id="lista-articulos-final"></div>
+    </div>
+
+    <div class="footer-total hidden" id="footer">
+        <div>
+            <div style="font-size: 0.65rem; opacity: 0.9; text-transform: uppercase; font-weight: bold;">Total Estimado</div>
+            <div class="total-monto">$ <span id="total-valor">0</span></div>
+        </div>
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">Enviar WhatsApp</button>
+    </div>
+
+    <script>
+        // Los datos y lógica permanecen intactos
+        const articulosBase = [
+            { id: "cat-1", cat: "🌾 Despensa", items: ["Arroz", "Pasta Lasaña", "Frijoles", "Harina Arepas", "Harina Apanar", "Avena"] },
+            { id: "cat-2", cat: "🥩 Carnes y Embutidos", items: ["Carne Molida", "Carne de Desmechar", "Picaña", "Pollo Asado", "Pescado", "Pavo", "Chorizos", "Salchichas", "Albóndigas"] },
+            { id: "cat-3", cat: "🧀 Lácteos y Huevos", items: ["Huevos", "Yogurt", "Queso Tajado", "Queso Parmesano", "Helado", "Arveja Congelada"] },
+            { id: "cat-4", cat: "🍎 Frutas y Verduras", items: ["Limones", "Naranja", "Banano", "Kiwi", "Uvas", "Aguacate", "Plátano verde", "Tomate", "Zanahoria", "Champiñones"] },
+            { id: "cat-5", cat: "🧴 Aceites y Bebidas", items: ["Aceite Oliva", "Aceite Vegetal", "Agua", "Té", "Mayonesa", "Salsa de Tomate", "Café", "Nesquik", "Cacao"] },
+            { id: "cat-6", cat: "🍞 Panadería y Snacks", items: ["Pan Tajado", "Pan Rollos", "Pan Rayado", "Maní"] },
+            { id: "cat-7", cat: "🧼 Aseo y Cuidado", items: ["Cepillo de Dientes", "Toallas Higiénicas"] }
+        ];
+
+        const contenedor = document.getElementById('contenedor-categorias');
+        const selectCat = document.getElementById('nueva-cat');
+        const footer = document.getElementById('footer');
+
+        function renderizarCategorias() {
+            contenedor.innerHTML = "";
+            selectCat.innerHTML = "";
+            articulosBase.forEach(grupo => {
+                let opt = document.createElement('option');
+                opt.value = grupo.id;
+                opt.innerText = grupo.cat;
+                selectCat.appendChild(opt);
+
+                let div = document.createElement('div');
+                div.className = "categoria";
+                div.innerHTML = `<h2>${grupo.cat}</h2><ul id="list-${grupo.id}"></ul>`;
+                contenedor.appendChild(div);
+
+                const ul = document.getElementById(`list-${grupo.id}`);
+                grupo.items.forEach(item => {
+                    ul.innerHTML += `<li>
+                        <input type="checkbox" class="selector-item" data-nombre="${item}">
+                        <span class="item-nombre">${item}</span>
+                    </li>`;
+                });
+            });
+        }
+
+        function agregarArticuloManual() {
+            const nombre = document.getElementById('nuevo-nombre').value;
+            const catId = document.getElementById('nueva-cat').value;
+            if (!nombre) return alert("Escribe el nombre del artículo");
+            const categoriaObj = articulosBase.find(c => c.id === catId);
+            categoriaObj.items.push(nombre);
+            document.getElementById('nuevo-nombre').value = "";
+            renderizarCategorias();
+        }
+
+        function generarListaFinal() {
+            const seleccionados = document.querySelectorAll('.selector-item:checked');
+            if (seleccionados.length === 0) return alert("Selecciona al menos un artículo");
+
+            const listaFinalContenedor = document.getElementById('lista-articulos-final');
+            listaFinalContenedor.innerHTML = '<div class="categoria"><h2>🛒 Artículos Seleccionados</h2><ul id="items-calculo"></ul></div>';
+            const ul = document.getElementById('items-calculo');
+
+            seleccionados.forEach(input => {
+                const nombre = input.getAttribute('data-nombre');
+                ul.innerHTML += `
+                    <li>
+                        <input type="checkbox">
+                        <input type="number" class="cant" placeholder="1" value="1" oninput="calcularTotal()">
+                        <span class="item-nombre">${nombre}</span>
+                        <input type="number" class="precio" placeholder="$" oninput="calcularTotal()">
+                    </li>`;
+            });
+
+            document.getElementById('vista-seleccion').classList.add('hidden');
+            document.getElementById('vista-final').classList.remove('hidden');
+            footer.classList.remove('hidden');
+            document.body.classList.add('con-footer');
+        }
+
+        function calcularTotal() {
+            let total = 0;
+            document.querySelectorAll('#items-calculo li').forEach(li => {
+                const cant = parseFloat(li.querySelector('.cant').value) || 0;
+                const precio = parseFloat(li.querySelector('.precio').value) || 0;
+                total += (cant * precio);
+            });
+            document.getElementById('total-valor').innerText = total.toLocaleString('es-CO');
+        }
+
+        function regresar() {
+            document.getElementById('vista-seleccion').classList.remove('hidden');
+            document.getElementById('vista-final').classList.add('hidden');
+            footer.classList.add('hidden');
+            document.body.classList.remove('con-footer');
+        }
+
+        function enviarWhatsApp() {
+            let mensaje = "🛒 *LISTA MERCADO DIEGO Y MONICA*%0A%0A";
+            const items = document.querySelectorAll('#items-calculo li');
+            if (items.length === 0) return alert("Error al generar lista.");
+
+            items.forEach(li => {
+                const nombre = li.querySelector('.item-nombre').innerText;
+                const cant = li.querySelector('.cant').value || 1;
+                const precio = li.querySelector('.precio').value || 0;
+                const check = li.querySelector('input[type="checkbox"]').checked;
+                const status = check ? "✅" : "⬜";
+                mensaje += `${status} *${nombre}* (Cant: ${cant}) - $${precio}%0A`;
+            });
+            mensaje += `%0A💰 *TOTAL: $${document.getElementById('total-valor').innerText}*`;
+            window.open(`https://wa.me/?text=${mensaje}`, '_blank');
+        }
+
+        renderizarCategorias();
+    </script>
+</body>
+</html>
